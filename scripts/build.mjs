@@ -12,7 +12,8 @@ import { fileURLToPath } from "node:url";
 import { deflateRawSync, crc32 } from "node:zlib";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
-const SITE_URL = (process.env.SITE_URL ?? "https://www.thinkng.co/design-system").replace(/\/$/, "");
+// O GitHub Pages informa a URL com http; os links publicados usam sempre https.
+const SITE_URL = (process.env.SITE_URL || "https://www.thinkng.co/design-system").replace(/\/$/, "").replace(/^http:\/\//, "https://");
 const REPO_URL = "https://github.com/thnkng/design-system";
 const SKILL = "thinkng-design-system";
 
