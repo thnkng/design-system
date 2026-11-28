@@ -1,0 +1,9 @@
+{
+  "name": "thinkng-design-system",
+  "version": "1.0.0",
+  "description": "Design system e marca da Thinkng: tokens, componentes CSS, logos, voz e grafia do nome.",
+  "author": { "name": "Thinkng" },
+  "homepage": "https://www.thinkng.co/design-system/",
+  "repository": "https://github.com/thnkng/design-system",
+  "keywords": ["design-system", "brand", "thinkng"]
+}

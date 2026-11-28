@@ -1,0 +1,24 @@
+<!-- @dsCard group="Superfícies" height=450 width=1100 subtitle="cards selecionáveis + resumo + e-mail" -->
+<div style="padding:24px;background:var(--bg)">
+<fieldset class="material-picker"><legend class="visually-hidden">Escolha os materiais</legend>
+<div class="card-grid card-grid-4">
+<article class="info-card material-card is-selected"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg><h3>Agentic SDLC</h3><p>Como organizar o desenvolvimento de software com pessoas e agentes de IA.</p><span class="material-check"><input type="checkbox" id="m1" checked><label for="m1">Quero este<span class="visually-hidden">: Agentic SDLC</span></label></span></article>
+<article class="info-card material-card"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg><h3>AI-first</h3><p>Como iniciar a transição para AI-first na empresa.</p><span class="material-check"><input type="checkbox" id="m2"><label for="m2">Quero este<span class="visually-hidden">: AI-first</span></label></span></article>
+<article class="info-card material-card is-selected"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg><h3>Private AI</h3><p>Como adotar IA com dados e modelos sob controle da empresa.</p><span class="material-check"><input type="checkbox" id="m3" checked><label for="m3">Quero este<span class="visually-hidden">: Private AI</span></label></span></article>
+<article class="info-card material-card"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg><h3>Arquiteturas de referência</h3><p>Arquiteturas de referência para soluções de IA.</p><span class="material-check"><input type="checkbox" id="m4"><label for="m4">Quero este<span class="visually-hidden">: Arquiteturas de referência</span></label></span></article>
+</div></fieldset>
+<form class="material-form-wrap lead-form lead-form-inline" onsubmit="return false">
+  <div class="material-summary"><p class="form-title">2 materiais marcados.</p><button class="link-button" type="button">Marcar todos</button></div>
+  <label class="field"><span class="field-label">E-mail corporativo</span><input class="input" type="email" placeholder="voce@empresa.com"></label>
+  <button class="btn btn-primary">Liberar downloads</button>
+</form>
+<script>
+document.querySelectorAll('.material-check input').forEach(function (i) {
+  i.addEventListener('change', function () {
+    i.closest('.material-card').classList.toggle('is-selected', i.checked);
+    var n = document.querySelectorAll('.material-check input:checked').length;
+    document.querySelector('.material-summary .form-title').textContent = n ? n + (n > 1 ? ' materiais marcados.' : ' material marcado.') : 'Nenhum material marcado.';
+  });
+});
+</script>
+</div>

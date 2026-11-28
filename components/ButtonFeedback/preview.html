@@ -1,0 +1,29 @@
+<!-- @dsCard group="Movimento" height=210 subtitle="clique, carregando e concluído" -->
+<div style="display:grid;gap:18px;padding:24px 28px;background:var(--bg)">
+  <div style="display:flex;flex-wrap:wrap;gap:14px;align-items:center">
+    <button class="btn btn-accent btn-press" data-demo>Clique aqui</button>
+    <button class="btn btn-primary btn-press btn-ripple">Clique aqui</button>
+    <button class="btn btn-secondary btn-press">Clique aqui</button>
+    <span style="font-size:0.84rem;color:var(--fg-muted)">Clique: o botão afunda; no primário a cor se espalha.</span>
+  </div>
+  <div style="display:flex;flex-wrap:wrap;gap:14px;align-items:center">
+    <button class="btn btn-accent is-loading" aria-busy="true">Enviar</button>
+    <button class="btn btn-secondary is-loading" aria-busy="true">Enviar</button>
+    <button class="btn btn-accent is-done"><svg class="btn-check" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Enviado</button>
+    <span style="font-size:0.84rem;color:var(--fg-muted)">Estados: carregando e concluído.</span>
+  </div>
+</div>
+<script>
+  (function () {
+    var b = document.querySelector('[data-demo]'); if (!b) return;
+    var label = b.textContent, check = '<svg class="btn-check" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+    b.addEventListener('click', function () {
+      b.classList.add('is-loading'); b.setAttribute('aria-busy', 'true');
+      setTimeout(function () {
+        b.classList.remove('is-loading'); b.removeAttribute('aria-busy');
+        b.classList.add('is-done'); b.innerHTML = check + 'Enviado';
+        setTimeout(function () { b.classList.remove('is-done'); b.textContent = label; }, 1400);
+      }, 1200);
+    });
+  })();
+</script>

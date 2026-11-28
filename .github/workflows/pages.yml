@@ -1,0 +1,80 @@
+# Design System Thinkng — gera o site e publica no GitHub Pages.
+# - Pull request: só gera e confere (nada é publicado).
+# - Push na main (ou "Run workflow"): gera, confere e publica.
+name: Publicar Design System no GitHub Pages
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+    branches: ["main"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  build:
+    name: Gerar site
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      - name: Descobrir a URL do Pages
+        id: pages
+        if: github.event_name != 'pull_request'
+        uses: actions/configure-pages@v5
+
+      - name: Build
+        run: node scripts/build.mjs
+        env:
+          # Em PR não há URL do Pages: o build usa o padrão (https://www.thinkng.co/design-system).
+          SITE_URL: ${{ steps.pages.outputs.base_url }}
+
+      - name: Conferir arquivos gerados no repositório
+        run: |
+          if ! git diff --quiet -- tokens/tokens.css skills/; then
+            echo "::error::tokens/tokens.css ou skills/ estão desatualizados. Rode 'npm run build' e faça commit do resultado."
+            git diff --stat -- tokens/tokens.css skills/
+            exit 1
+          fi
+
+      - name: Conferir o site
+        run: |
+          for f in index.html playground.html logos.html brand-book.html llms.txt llms-full.txt \
+                   tokens.css bundle.css downloads/thinkng-design-system.zip downloads/thinkng-logos.zip; do
+            test -s "site/$f" || { echo "::error::faltou site/$f"; exit 1; }
+          done
+          echo "Componentes: $(ls site/components | wc -l)"
+
+      - name: Enviar site
+        if: github.event_name != 'pull_request'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+  deploy:
+    name: Publicar
+    if: github.event_name != 'pull_request'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy
+        id: deployment
+        uses: actions/deploy-pages@v4

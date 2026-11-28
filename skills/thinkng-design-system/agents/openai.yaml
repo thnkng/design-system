@@ -1,0 +1,4 @@
+version: 1
+display_name: Design System Thinkng
+short_description: Tokens, componentes, logos e regras de marca da Thinkng
+default_prompt: Use este skill para criar ou revisar páginas, componentes, slides, documentos e textos no padrão visual e de voz da Thinkng.

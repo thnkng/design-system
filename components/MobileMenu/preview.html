@@ -1,0 +1,17 @@
+<!-- @dsCard group="Navegação" height=380 subtitle="botão de menu e navegação aberta no mobile" -->
+<div style="width:375px;background:var(--bg);padding-bottom:16px">
+  <header class="site-header" style="background:var(--header-glass-scrolled)"><div class="header-inner" style="min-height:64px;padding:0 18px">
+    <a class="logo" href="#" aria-label="Thinkng"><svg class="logo-img" style="height:32px" viewBox="0 0 120 120" aria-hidden="true"><path fill="#F5F0E8" d="M30 8H90A22 22 0 0 1 112 30V70A22 22 0 0 1 90 92H56L32 113.5Q29 116 29.6 112L33 92H30A22 22 0 0 1 8 70V30A22 22 0 0 1 30 8Z"/><path fill="#26282B" transform="translate(30.73 72.55)" d="M1.9375 -36.24V-45.09H40.05V-36.24H26.38V0H15.63V-36.24Z"/><circle fill="#FB1A48" cx="80.27" cy="65.75" r="6.8"/></svg></a>
+    <button class="mobile-menu-toggle" aria-controls="mn" aria-expanded="true" aria-label="Fechar menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+  </div></header>
+  <nav class="mobile-nav" id="mn" style="margin:12px 16px 0"><a class="active" href="#">Como atuamos</a><a href="#">Método</a><a href="#">Materiais</a><a href="#">Autoavaliação</a><a href="#">Contato</a></nav>
+</div>
+<script>
+var t = document.querySelector('.mobile-menu-toggle'), n = document.getElementById('mn');
+var icons = { open: "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 6h16M4 12h16M4 18h16\"/></svg>", close: "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M18 6 6 18M6 6l12 12\"/></svg>" };
+t.addEventListener('click', function () {
+  var open = t.getAttribute('aria-expanded') !== 'true';
+  t.setAttribute('aria-expanded', open); n.hidden = !open;
+  t.innerHTML = open ? icons.close : icons.open; t.setAttribute('aria-label', open ? 'Fechar menu' : 'Abrir menu');
+});
+</script>

@@ -1,0 +1,22 @@
+{
+  "name": "@thnkng/design-system",
+  "version": "1.0.0",
+  "description": "Design system da Thinkng: tokens, componentes CSS, logos e marca.",
+  "private": true,
+  "type": "module",
+  "files": [
+    "tokens",
+    "components",
+    "assets",
+    "docs"
+  ],
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "dev": "node scripts/dev.mjs",
+    "serve": "node scripts/serve.mjs",
+    "export-logos": "node scripts/export-logos.mjs"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

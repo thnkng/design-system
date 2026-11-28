@@ -1,0 +1,11 @@
+<!-- @dsCard group="Formulários" height=470 subtitle="campos em surface-raised, foco em magenta" -->
+<form style="display:grid;grid-template-columns:1fr 1fr;gap:18px 24px;padding:28px;background:var(--bg)" onsubmit="return false">
+  <label class="field"><span class="field-label">Nome</span><input class="input" placeholder="Como devemos chamar você"></label>
+  <label class="field"><span class="field-label">E-mail</span><input class="input" type="email" value="ana@empresa" data-focus></label>
+  <label class="field is-invalid"><span class="field-label">Empresa</span><input class="input" aria-invalid="true" aria-describedby="err-emp"><span class="field-error" id="err-emp">Informe a empresa.</span></label>
+  <label class="field"><span class="field-label">Prazo</span><select class="select"><option>Próximos 3 meses</option><option>Ainda explorando</option></select></label>
+  <label class="field" style="grid-column:1 / -1"><span class="field-label">Contexto do projeto</span><textarea class="textarea" placeholder="Processo, sistemas envolvidos e resultado esperado"></textarea><span class="field-hint">Quanto mais concreto, melhor a primeira conversa.</span></label>
+</form>
+<script>
+  (function () { var el = document.querySelector('[data-focus]'); if (el) el.focus({ preventScroll: true }); })();
+</script>

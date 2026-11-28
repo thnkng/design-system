@@ -1,0 +1,23 @@
+<!-- @dsCard group="Navegação" height=210 subtitle="abas com traço magenta na ativa" -->
+<div style="padding:28px;background:var(--bg)">
+<div class="tabs">
+  <div class="tab-list" role="tablist" aria-label="Frentes de atuação">
+    <button class="tab" role="tab" aria-selected="true" aria-controls="p1" id="t1">Avaliação</button>
+    <button class="tab" role="tab" aria-selected="false" aria-controls="p2" id="t2" tabindex="-1">Transformação</button>
+    <button class="tab" role="tab" aria-selected="false" aria-controls="p3" id="t3" tabindex="-1">Playbooks</button>
+    <button class="tab" role="tab" aria-selected="false" aria-controls="p4" id="t4" tabindex="-1">Construção</button>
+  </div>
+  <p class="tab-panel" role="tabpanel" id="p1" aria-labelledby="t1">Avaliamos dados, processos, pessoas e tecnologia. Você recebe o diagnóstico, o nível de maturidade e um roadmap priorizado.</p>
+  <p class="tab-panel" role="tabpanel" id="p2" aria-labelledby="t2" hidden>Conduzimos a adoção: priorização de casos de uso, governança e acompanhamento.</p>
+  <p class="tab-panel" role="tabpanel" id="p3" aria-labelledby="t3" hidden>Playbooks para o seu time montar e operar o desenvolvimento interno com IA (Agentic SDLC).</p>
+  <p class="tab-panel" role="tabpanel" id="p4" aria-labelledby="t4" hidden>Quando faz sentido construir, desenhamos a arquitetura e lideramos a parte técnica com parceiros de execução.</p>
+</div>
+<script>
+var tabs = [].slice.call(document.querySelectorAll('.tab'));
+function sel(t) { tabs.forEach(function (x) { var on = x === t; x.setAttribute('aria-selected', on); x.tabIndex = on ? 0 : -1; document.getElementById(x.getAttribute('aria-controls')).hidden = !on; }); t.focus(); }
+tabs.forEach(function (t, i) {
+  t.addEventListener('click', function () { sel(t); });
+  t.addEventListener('keydown', function (e) { if (e.key === 'ArrowRight') sel(tabs[(i + 1) % tabs.length]); if (e.key === 'ArrowLeft') sel(tabs[(i - 1 + tabs.length) % tabs.length]); });
+});
+</script>
+</div>

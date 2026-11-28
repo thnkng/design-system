@@ -1,0 +1,10 @@
+<!-- @dsCard group="Formulários" height=230 subtitle="formulário em linha: e-mail + botão" -->
+<div style="padding:28px;background:var(--surface)">
+<form class="lead-form lead-form-inline" onsubmit="event.preventDefault();this.querySelector('.form-status').dataset.kind='success';this.querySelector('.form-status').textContent='Resultado enviado. Confira sua caixa de entrada.'">
+  <p class="form-title">Quer receber o resultado por e-mail?</p>
+  <label class="field"><span class="field-label">E-mail corporativo</span><input class="input" type="email" placeholder="voce@empresa.com"></label>
+  <button class="btn btn-primary">Enviar resultado</button>
+  <p class="form-status" role="status"></p>
+</form>
+</div>
+<script></script>

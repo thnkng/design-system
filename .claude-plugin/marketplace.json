@@ -1,0 +1,16 @@
+{
+  "name": "thinkng",
+  "owner": { "name": "Thinkng" },
+  "metadata": {
+    "description": "Plugins da Thinkng para o Claude."
+  },
+  "plugins": [
+    {
+      "name": "thinkng-design-system",
+      "source": "./",
+      "description": "Design system e marca da Thinkng: tokens, componentes CSS, logos, voz e grafia do nome.",
+      "version": "1.0.0",
+      "category": "design"
+    }
+  ]
+}
